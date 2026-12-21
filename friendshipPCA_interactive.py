@@ -132,12 +132,10 @@ X = np.array([
     ])
 
 
-scaler = StandardScaler() #this standardizes the features
-X_scaled = scaler.fit_transform(X)
 
 # this makes the PCA 2 dimensional so we can display it on a 2-axis graph
 pca = PCA(n_components=2)
-X_pca = pca.fit_transform(X_scaled)
+X_pca = pca.fit_transform(X)
 
 
 # creating scatter plot of the results

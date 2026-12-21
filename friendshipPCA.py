@@ -2,6 +2,8 @@ import numpy as np
 from sklearn.preprocessing import StandardScaler
 from sklearn.decomposition import PCA
 import matplotlib.pyplot as plt
+from sklearn.cluster import AgglomerativeClustering
+from scipy.cluster.hierarchy import dendrogram, linkage
 
 names = ['Kailei Leo-Farol','Sara','Violet McAuliffe','annelise','Erin Barthe','Sahvanna Nunez','Leila Suess','Kylie','pascale','Levi Angert','Alexandra Zook','cb','Vivian Fulton','Etta Singer','Amelia Couvares','Amelia Sutphin Jones','Suner','Stella Guardado','Mary Rousakis','cali','Smilka Apodaca','ava','Viv','Maddy','Nora Ryan','Emma Moyle','Erin','Mo Armstrong','Elizabeth Nahstoll','Avery Jessen','Keira Quinn','Iris Wedemeyer','Elena','Lola Roganovic','Owen','liyana','Amelia','Greta Spitz','Kathryn Edmonds','Aranza Torres','Bisabella Beston-Bapulong','Bitna','alma warmoth','Rhea','Chloë Myers','zoe robinson','Aiden','Eleanor Kaplan','Hallie','faith kwon','Sarah Formica','Avery Johnson','Whitin / Sox','Charlotte Thackeray','Charlotte Bowe','eloise','Emily Bernstein','Sydney Fair','libby','Mari Ramos','Sam Rockrohr','Tatum','Lucy','Tanisha Chetty','Franny','Luka roganovic','Kait','Mari Fellenbaum','Ines Sison','Daniela Elias-da Silva','Liv','Rinny','Dahlia','Brendan','Justin','Wrenna Khalid-Bossie']
 
@@ -87,12 +89,10 @@ X = np.array([
     ])
 
 
-scaler = StandardScaler() #this standardizes the features
-X_scaled = scaler.fit_transform(X)
 
 # this makes the PCA 2 dimensional so we can display it on a 2-axis graph
 pca = PCA(n_components=2)
-X_pca = pca.fit_transform(X_scaled)
+X_pca = pca.fit_transform(X)
 
 
 # creating scatter plot of the results
@@ -105,12 +105,12 @@ plt.scatter(
     s=80,
 )
 
-# adding names!! so we can see who's who
+#adding names!! so we can see who's who
 #should include an image of graph w and w/o names, can just comment this section out for w/o names
 for i, (x_val, y_val) in enumerate(X_pca):
   plt.annotate(
-      f"{names[i]}", (x_val, y_val), xytext=(6, 4), textcoords="offset points"
-  )
+      f"{names[i]}", (x_val, y_val), xytext=(6, 4), textcoords="offset points")
+  
 
 plt.title("Friendship PCA")
 plt.axhline(0, color="gray", linestyle="--", linewidth=0.8)
@@ -118,3 +118,12 @@ plt.axvline(0, color="gray", linestyle="--", linewidth=0.8)
 plt.grid(True, linestyle=":", alpha=0.6)
 plt.tight_layout()
 plt.show()
+
+for methods in ['ward', 'complete', 'average', 'single']:
+    linked = linkage(X, method=methods)
+    plt.figure(figsize=(10, 5))
+    dendrogram(linked, labels=names, orientation='top', distance_sort='descending', show_leaf_counts=False)
+    plt.title("Dendrogram")
+    plt.xlabel("Samples")
+    plt.ylabel("Distance")
+    plt.show()
